@@ -6,15 +6,16 @@
 //
 
 import Foundation
+import Combine
 
-class TradeStore {
+class TradeStore: ObservableObject {
 
     static let shared = TradeStore()
 
     private let storageKey = "SavedTrades"
 
-    private(set) var trades: [Trade] = []
-
+    @Published private(set) var trades: [Trade] = []
+    
     private init() {
         loadTrades()
     }
